@@ -103,3 +103,7 @@
 @media (max-width: 800px) {
   .hero:after { display: none !important; }
 }
+
+
+/* Hide the standalone brand icon; keep the pharmacy name */
+.logo-symbol { display: none !important; }
