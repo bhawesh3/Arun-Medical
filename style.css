@@ -107,3 +107,11 @@
 
 /* Hide the standalone brand icon; keep the pharmacy name */
 .logo-symbol { display: none !important; }
+
+
+/* Clean storefront photo: remove grey backing, shadows and circular decorations */
+.hero:after { display: none !important; content: none !important; }
+.hero-image { background: transparent !important; box-shadow: none !important; border-radius: 0 !important; }
+.hero-image:before, .hero-image:after { display: none !important; content: none !important; }
+.image-stamp { display: none !important; }
+@media (max-width: 600px) { .hero-image { box-shadow: none !important; } }
