@@ -97,3 +97,9 @@
   .hero-index { font-size: 9px; }
   .search-panel { padding: 16px; }
 }
+
+
+/* Remove oversized desktop circle decoration on mobile */
+@media (max-width: 800px) {
+  .hero:after { display: none !important; }
+}
