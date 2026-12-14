@@ -14,11 +14,11 @@
 <header class="site-header">
  <a class="brand" href="#"><span class="brand-mark">✚</span><span>ARUN <b>MEDICALS</b><small>CARE YOU CAN COUNT ON</small></span></a>
  <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
- <nav class="main-nav"><a href="#categories">Categories</a><a href="#about">Why Arun Medicals</a><a href="#visit">Store location</a></nav>
+ <nav class="main-nav"><a href="#home">Home</a><a href="#license">Licence &amp; details</a><a href="#stock">Stock</a><a href="#visit">Location</a><a href="admin.html">Admin</a></nav>
  <a class="header-action" href="https://wa.me/917607790469?text=Hello%20Arun%20Medicals%2C%20I%20have%20a%20medicine%20enquiry." target="_blank" rel="noopener">WhatsApp us <span>↗</span></a>
 </header>
 <main>
-<section class="hero">
+<section class="hero" id="home">
  <div class="hero-copy">
   <div class="eyebrow"><span></span> YOUR LOCAL HEALTH PARTNER</div>
   <h1>Good health starts<br>with <em>the right care.</em></h1>
@@ -32,6 +32,15 @@
  </div>
 </section>
 <section class="service-strip"><div><span>✚</span> MEDICINE ENQUIRIES</div><div><span>♡</span> EVERYDAY WELLNESS</div><div><span>⌖</span> LOCAL PHARMACY</div><div><span>◷</span> FRIENDLY ASSISTANCE</div></section>
+<section class="section license-section" id="license">
+ <div class="section-heading"><div><div class="eyebrow"><span></span> VERIFIED INFORMATION</div><h2>Licence &amp;<br><em>pharmacy details.</em></h2></div><p>Drug licence, registered pharmacist and store information.</p></div>
+ <div class="detail-grid" id="detailGrid"></div>
+</section>
+<section class="section stock-section" id="stock">
+ <div class="section-heading"><div><div class="eyebrow"><span></span> MEDICINE AVAILABILITY</div><h2>Check our<br><em>stock.</em></h2></div><p id="stockUpdated">Please confirm availability with the pharmacy before visiting.</p></div>
+ <input id="stockFilter" class="stock-filter" type="search" placeholder="Search medicine or category" aria-label="Search stock">
+ <div class="table-wrap"><table class="stock-table"><thead><tr><th>Medicine</th><th>Category</th><th>Status</th><th></th></tr></thead><tbody id="stockBody"></tbody></table></div>
+</section>
 <section class="categories section" id="categories">
  <div class="section-heading"><div><div class="eyebrow"><span></span> EXPLORE OUR RANGE</div><h2>Care for every<br><em>everyday need.</em></h2></div><p>Looking for something specific? Explore common healthcare categories or message our team to ask about a product.</p></div>
  <div class="category-grid">

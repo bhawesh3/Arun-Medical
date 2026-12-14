@@ -7,3 +7,14 @@ document.getElementById("year").textContent=new Date().getFullYear();
 const menu=document.querySelector(".menu-toggle"),nav=document.querySelector(".main-nav");
 menu.addEventListener("click",()=>{const open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(open));menu.textContent=open?"×":"☰";});
 nav.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{nav.classList.remove("open");menu.setAttribute("aria-expanded","false");menu.textContent="☰";}));
+
+// Licence details and stock come from data.json (edited through admin.html)
+const LABELS={shopName:"Pharmacy name",proprietor:"Proprietor",address:"Address",phone:"Phone",hours:"Opening hours",licence20:"Drug licence (Form 20)",licence21:"Drug licence (Form 21)",validTill:"Licence valid till",gstin:"GSTIN",pharmacist:"Registered pharmacist",pharmacistReg:"Pharmacist registration no."};
+let stock=[];
+function el(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;}
+function renderDetails(details){const grid=document.getElementById("detailGrid");grid.replaceChildren(...Object.entries(LABELS).map(([key,label])=>{const card=el("div",undefined,"detail-card");card.append(el("small",label),el("b",details[key]||"To be updated"));return card;}));}
+function renderStock(){const q=document.getElementById("stockFilter").value.trim().toLowerCase();const rows=stock.filter(i=>(i.name+" "+i.category).toLowerCase().includes(q)).map(item=>{const tr=el("tr");const status=el("td");status.append(el("span",item.status,"badge "+(item.status==="In stock"?"ok":item.status==="Low stock"?"low":"out")));const link=el("a","Enquire \u2197");link.href="https://wa.me/917607790469?text="+encodeURIComponent("Hello Arun Medicals, I would like to enquire about "+item.name+".");link.target="_blank";link.rel="noopener";const action=el("td");action.append(link);tr.append(el("td",item.name),el("td",item.category),status,action);return tr;});
+if(!rows.length){const tr=el("tr"),td=el("td",stock.length?"No match found. Please ask us on WhatsApp.":"Stock list will be updated soon. Please ask us on WhatsApp.");td.colSpan=4;tr.append(td);rows.push(tr);}
+document.getElementById("stockBody").replaceChildren(...rows);}
+document.getElementById("stockFilter").addEventListener("input",renderStock);
+fetch("data.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).then(data=>{stock=data.stock||[];renderDetails(data.details||{});if(data.updated)document.getElementById("stockUpdated").textContent="Last updated: "+data.updated+". Please confirm availability before visiting.";renderStock();}).catch(()=>{renderDetails({});renderStock();});

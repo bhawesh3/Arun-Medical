@@ -5,7 +5,9 @@ A responsive, single-page pharmacy website preview for Arun Medicals, Sigra, Var
 ## Files
 - `index.html` — page structure and content
 - `style.css` — responsive green-and-white styling
-- `script.js` — sample medicine search and mobile navigation
+- `script.js` — medicine enquiry, licence/stock display and mobile navigation
+- `data.json` — licence details and stock list
+- `admin.html`, `admin.js` — editor that produces an updated `data.json` (no login; publishing requires repository access)
 
 ## Publish with GitHub Pages
 1. Open the repository **Settings**.
@@ -15,4 +17,4 @@ A responsive, single-page pharmacy website preview for Arun Medicals, Sigra, Var
 5. Wait for GitHub Pages to publish the site. The expected URL is `https://bhawesh3.github.io/Arun-Medical/`.
 
 ## Before making this the live business website
-Confirm the phone number, address, business hours, and all displayed details with the owner. The medicine search currently uses illustrative sample data only; it is not connected to the pharmacy's live inventory. Replace or approve all content and imagery with the business owner before launch.
+Confirm the phone number, address, business hours, and all displayed details with the owner. The stock list is updated manually through `data.json`; it is not connected to live inventory. Replace or approve all content and imagery with the business owner before launch.
