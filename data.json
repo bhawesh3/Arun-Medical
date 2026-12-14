@@ -1,17 +1,48 @@
 {
-  "updated": "",
+  "updated": "Demo data only",
   "details": {
     "shopName": "Arun Medicals",
-    "proprietor": "",
+    "proprietor": "Demo Proprietor",
     "address": "C.14/175-2, Sonia Road, Amar Nagar, Sigra, Varanasi, Uttar Pradesh 221002",
     "phone": "+91 76077 90469",
-    "hours": "",
-    "licence20": "",
-    "licence21": "",
-    "validTill": "",
-    "gstin": "",
-    "pharmacist": "",
-    "pharmacistReg": ""
+    "hours": "Demo: 9:00 AM - 10:00 PM",
+    "licence20": "DEMO-20-0000",
+    "licence21": "DEMO-21-0000",
+    "validTill": "Demo date",
+    "gstin": "DEMO-GSTIN",
+    "pharmacist": "Demo Pharmacist",
+    "pharmacistReg": "DEMO-REG-0000"
   },
-  "stock": []
+  "stock": [
+    {
+      "name": "Paracetamol 650",
+      "category": "Fever & pain",
+      "status": "In stock"
+    },
+    {
+      "name": "ORS Sachet",
+      "category": "Hydration",
+      "status": "In stock"
+    },
+    {
+      "name": "Vitamin C Tablets",
+      "category": "Vitamins",
+      "status": "Low stock"
+    },
+    {
+      "name": "Antiseptic Liquid",
+      "category": "First aid",
+      "status": "In stock"
+    },
+    {
+      "name": "Digital Thermometer",
+      "category": "Devices",
+      "status": "Out of stock"
+    },
+    {
+      "name": "BP Monitor",
+      "category": "Devices",
+      "status": "Low stock"
+    }
+  ]
 }
